@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="assets/css/styles.css">
+
+        <!-- =====BOX ICONS===== -->
+        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+
+        <title>Portfolio website complete</title>
+    
+        <style>
+            .skills__video {
+                width: 100%;
+                max-width: 600px;
+                height: 400px;
+                object-fit: cover;
+                display: block;
+                margin-left: auto;
+                border-radius: .5rem;
+            }
+
+            @media screen and (max-width: 768px) {
+                .skills__video {
+                    max-width: 100%;
+                    height: auto;
+                    aspect-ratio: 3 / 2;
+                    margin: 0 auto;
+                }
+            }
+        </style>
+
+    
+        <style>
+            /* Keep the Skills heading from peeking into the About viewport */
+            #about {
+                min-height: 100vh;
+                box-sizing: border-box;
+            }
+
+            #skills {
+                margin-top: 2rem;
+            }
+
+            @media screen and (max-width: 768px) {
+                #about {
+                    min-height: auto;
+                    padding-bottom: 5rem;
+                }
+
+                #skills {
+                    margin-top: 0;
+                }
+            }
+        </style>
+
+    
+        <style>
+            /* ===== PROJECT CARDS ===== */
+            .projects__intro {
+                max-width: 760px;
+                margin: 0 auto 2.5rem;
+                text-align: center;
+                line-height: 1.7;
+            }
+
+            .projects__grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.5rem;
+                align-items: stretch;
+            }
+
+            .project-card {
+                background: #fff;
+                border-radius: 1rem;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(14, 30, 62, 0.10);
+                transition: transform .3s ease, box-shadow .3s ease;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            .project-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 16px 38px rgba(14, 30, 62, 0.15);
+            }
+
+            .project-card__image {
+                width: 100%;
+                height: 240px;
+                object-fit: cover;
+                display: block;
+            }
+
+            .project-card__content {
+                padding: 1.35rem 1.35rem 1.45rem;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+            }
+
+            .project-card__title {
+                font-size: 1.25rem;
+                margin-bottom: .75rem;
+                color: var(--second-color);
+            }
+
+            .project-card__text {
+                line-height: 1.65;
+                margin-bottom: 1rem;
+                flex-grow: 1;
+            }
+
+            .project-card__tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: .55rem;
+                margin-bottom: 1.15rem;
+            }
+
+            .project-card__tag {
+                padding: .42rem .75rem;
+                border-radius: 999px;
+                background: rgba(62, 100, 255, .10);
+                color: var(--first-color);
+                font-size: .82rem;
+                font-weight: 600;
+            }
+
+            .project-card__link {
+                display: inline-flex;
+                align-items: center;
+                gap: .4rem;
+                width: fit-content;
+                color: var(--first-color);
+                font-weight: 700;
+                transition: gap .2s ease;
+            }
+
+            .project-card__link:hover {
+                gap: .7rem;
+            }
+
+            @media screen and (max-width: 992px) {
+                .projects__grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            @media screen and (max-width: 650px) {
+                .projects__grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .project-card__image {
+                    height: 220px;
+                }
+            }
+        </style>
+
+    
+        <style>
+            /* ===== PROJECT SIZE ADJUSTMENT ===== */
+            .projects__grid {
+                max-width: 1120px;
+                margin-left: auto;
+                margin-right: auto;
+                gap: 1.25rem;
+            }
+
+            .project-card {
+                min-width: 0;
+                border-radius: .85rem;
+            }
+
+            .project-card__image {
+                width: 100%;
+                height: 190px !important;
+                min-height: 190px;
+                max-height: 190px;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+            }
+
+            .project-card__content {
+                padding: 1.05rem 1.1rem 1.2rem;
+            }
+
+            .project-card__title {
+                font-size: 1.08rem;
+                margin-bottom: .55rem;
+            }
+
+            .project-card__text {
+                font-size: .92rem;
+                line-height: 1.55;
+                margin-bottom: .8rem;
+            }
+
+            .project-card__tags {
+                gap: .4rem;
+                margin-bottom: .9rem;
+            }
+
+            .project-card__tag {
+                padding: .32rem .6rem;
+                font-size: .75rem;
+            }
+
+            .project-card__link {
+                font-size: .92rem;
+            }
+
+            @media screen and (max-width: 992px) {
+                .project-card__image {
+                    height: 180px !important;
+                    min-height: 180px;
+                    max-height: 180px;
+                }
+            }
+
+            @media screen and (max-width: 650px) {
+                .project-card__image {
+                    height: 210px !important;
+                    min-height: 210px;
+                    max-height: 210px;
+                }
+            }
+        </style>
+
+    </head>
+    <body>
+        <!--===== HEADER =====-->
+        <header class="l-header">
+            <nav class="nav bd-grid">
+                <div>
+                    <a href="#" class="nav__logo">May Thu Khine</a>
+                </div>
+
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
+                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                        <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
+                        <li class="nav__item"><a href="#work" class="nav__link">Projects</a></li>
+                        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class='bx bx-menu'></i>
+                </div>
+            </nav>
+        </header>
+
+        <main class="l-main">
+            <!--===== HOME =====-->
+            <section class="home bd-grid" id="home">
+                <div class="home__data">
+                    <h1 class="home__title">Hi, I'am <span class="home__title-color"><br>May Thu Khine</span><br>Software Engineer</h1>
+
+                    <a href="#" class="button">Contact</a>
+                </div>
+
+                <div class="home__social">
+                    <a href="" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>
+                    <a href="" class="home__social-icon"><i class='bx bxl-behance' ></i></a>
+                    <a href="" class="home__social-icon"><i class='bx bxl-github' ></i></a>
+                </div>
+
+                <div class="home__img">
+                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <mask id="mask0" mask-type="alpha">
+                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
+                        </mask>
+                        <g mask="url(#mask0)">
+                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
+                            <image class="home__blob-img" width="560px" height="545px" transform=" scale(1.32)" preserveAspectRatio="xMidYMin slice" href="assets/img/viber_image_2026-08-07_11-59-13-639.jpg"/>
+                        </g>
+                    </svg>
+                </div>
+            </section>
+
+            <!--===== ABOUT =====-->
+            <section class="about section " id="about">
+                <h2 class="section-title">About</h2>
+
+                <div class="about__container bd-grid">
+                    <div class="about__img">
+                        <img src="assets/img/viber_image_2026-08-07_11-59-13-639.jpg" alt="">
+                    </div>
+                    
+                    <div>
+                        <h2 class="about__subtitle">I'am May Thu Khine</h2>
+                        <p class="about__text">I am a Software Engineer with a strong interest in programming, software development, and debugging. I enjoy solving technical problems and improving software quality. I work well in a team and communicate clearly. I aim to create reliable and user-friendly software while improving my technical skills.</p>           
+                    </div>                                   
+                </div>
+            </section>
+
+            <!--===== SKILLS =====-->
+            <section class="skills section" id="skills">
+                <h2 class="section-title">Skills</h2>
+
+                <div class="skills__container bd-grid">          
+                    <div>
+                        <h2 class="skills__subtitle">Professional Skills</h2>
+                        <p class="skills__text">I have experience in web development, with skills in HTML, CSS, and JavaScript. I continuously improve my technical skills and enjoy creating clean and user-friendly applications.</p>
+                        <div class="skills__data">
+                            <div class="skills__names">
+                                <i class='bx bxl-html5 skills__icon'></i>
+                                <span class="skills__name">HTML5</span>
+                            </div>
+                            <div class="skills__bar skills__html">
+
+                            </div>
+                            <div>
+                                <span class="skills__percentage">95%</span>
+                            </div>
+                        </div>
+                        <div class="skills__data">
+                            <div class="skills__names">
+                                <i class='bx bxl-css3 skills__icon'></i>
+                                <span class="skills__name">CSS3</span>
+                            </div>
+                            <div class="skills__bar skills__css">
+                                
+                            </div>
+                            <div>
+                                <span class="skills__percentage">85%</span>
+                            </div>
+                        </div>
+                        <div class="skills__data">
+                            <div class="skills__names">
+                                <i class='bx bxl-javascript skills__icon' ></i>
+                                <span class="skills__name">JAVASCRIPT</span>
+                            </div>
+                            <div class="skills__bar skills__js">
+                                
+                            </div>
+                            <div>
+                                <span class="skills__percentage">65%</span>
+                            </div>
+                        </div>
+                        <div class="skills__data">
+                            <div class="skills__names">
+                                <i class='bx bxs-paint skills__icon'></i>
+                                <span class="skills__name">UX/UI</span>
+                            </div>
+                            <div class="skills__bar skills__ux">
+                                
+                            </div>
+                            <div>
+                                <span class="skills__percentage">85%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>              
+                         <img src="assets/img/work3.jpg" alt="" class="skills__img">
+                    </div>
+                </div>
+            </section>
+
+            <!--===== PROJECTS =====-->
+            <section class="work section" id="work">
+                <h2 class="section-title">Projects</h2>
+
+                <p class="projects__intro bd-grid">
+                    Here are some of the projects I have worked on, combining design,
+                    functionality, and practical problem solving.
+                </p>
+
+                <div class="projects__grid bd-grid">
+
+                    <!-- AI SMART REFRIGERATOR -->
+                    <article class="project-card">
+                        <img
+                            src="assets/img/download.jfif"
+                            alt="AI Smart Refrigerator UI project preview"
+                            class="project-card__image"
+                        >
+
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">AI Smart Refrigerator UI</h3>
+
+                            <p class="project-card__text">
+                                A smart refrigerator interface that helps users track food items,
+                                monitor freshness, and receive intelligent recommendations for
+                                better kitchen management.
+                            </p>
+
+                            <div class="project-card__tags">
+                                <span class="project-card__tag">HTML</span>
+                                <span class="project-card__tag">CSS</span>
+                                <span class="project-card__tag">JavaScript</span>
+                                <span class="project-card__tag">UI/UX</span>
+                            </div>
+
+                            <a href="#" class="project-card__link">
+                                View Project <i class='bx bx-right-arrow-alt'></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- E-COMMERCE WEBSITE -->
+                    <article class="project-card">
+                        <img
+                            src="assets/img/Fashion eCommerce Website Template Design _ Lathiya Solutions.jpg"
+                            alt="E-Commerce Website project preview"
+                            class="project-card__image"
+                        >
+
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">E-Commerce Website</h3>
+
+                            <p class="project-card__text">
+                                A responsive e-commerce website with product browsing, filtering,
+                                cart functionality, and a user-friendly shopping experience.
+                            </p>
+
+                            <div class="project-card__tags">
+                                <span class="project-card__tag">HTML5</span>
+                                <span class="project-card__tag">CSS3</span>
+                                <span class="project-card__tag">JavaScript</span>
+                            </div>
+
+                            <a href="#" class="project-card__link">
+                                View Project <i class='bx bx-right-arrow-alt'></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- WEATHER FORECAST APP -->
+                    <article class="project-card">
+                        <img
+                            src="assets/img/weather.jfif"
+                            alt="Weather Forecast App project preview"
+                            class="project-card__image"
+                        >
+
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Weather Forecast App</h3>
+
+                            <p class="project-card__text">
+                                A weather forecast application that displays real-time weather
+                                conditions and upcoming forecasts in a simple, clean interface.
+                            </p>
+
+                            <div class="project-card__tags">
+                                <span class="project-card__tag">HTML</span>
+                                <span class="project-card__tag">CSS</span>
+                                <span class="project-card__tag">JavaScript</span>
+                                <span class="project-card__tag">API</span>
+                            </div>
+
+                            <a href="#" class="project-card__link">
+                                View Project <i class='bx bx-right-arrow-alt'></i>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!--===== CONTACT =====-->
+            <section class="contact section" id="contact">
+                <h2 class="section-title">Contact</h2>
+
+                <div class="contact__container bd-grid">
+                    <form action="" class="contact__form">
+                        <input type="text" placeholder="Name" class="contact__input">
+                        <input type="mail" placeholder="Email" class="contact__input">
+                        <textarea name="" id="" cols="0" rows="10" class="contact__input"></textarea>
+                        <input type="button" value="Submit" class="contact__button button">
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!--===== FOOTER =====-->
+        <footer class="footer">
+            <p class="footer__title">May Thu Khine</p>
+            <div class="footer__social">
+                <a href="#" class="footer__icon"><i class='bx bxl-facebook' ></i></a>
+                <a href="#" class="footer__icon"><i class='bx bxl-instagram' ></i></a>
+                <a href="#" class="footer__icon"><i class='bx bxl-twitter' ></i></a>
+            </div>
+            <p class="footer__copy">&#169; Bedimcode. All rigths reserved</p>
+        </footer>
+
+
+        <!--===== SCROLL REVEAL =====-->
+        <script src="https://unpkg.com/scrollreveal"></script>
+
+        <!--===== MAIN JS =====-->
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>
